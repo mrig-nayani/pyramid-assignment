@@ -1,0 +1,22 @@
+// a project definition to import
+
+apply plugin: 'java'
+apply plugin: 'application'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Use JUnit 4 for tests
+    testImplementation 'junit:junit:4.13.2'
+
+    // Needed for JUnit assertions
+    testRuntimeOnly 'org.junit.vintage:junit-vintage-engine:5.9.3'
+    // testImplementation( group:'org.hamcrest', name:'hamcrest', version:'2.2')
+    // testImplementation( group:'org.hamcrest', name:'hamcrest-core', version:'2.2')
+}
+
+application {
+    mainClass = 'com.ncr.test.pyramid.OurProgram'
+}

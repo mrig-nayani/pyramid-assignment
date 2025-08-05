@@ -1,0 +1,53 @@
+## Author name: Kumari Mrignayani ##
+
+## TASK 1: BUILD + DEPENDENCIES ##
+
+Files: build.gradle
+
+- Added required dependencies for JUnit 4 testing to `build.gradle`:
+    testImplementation 'junit:junit:4.13.2'
+    testRuntimeOnly 'org.junit.vintage:junit-vintage-engine:5.9.3'
+
+- Explicitly added the mavenCentral() repository to ensure dependency resolution.
+
+- Specified the main class in the application plugin so the project can be executed directly:
+    mainClass = 'com.ncr.test.pyramid.OurProgram'
+
+These changes were necessary for successful test execution and running the program with Gradle.
+
+-----------------------------
+## TASK 2: NaivePyramidSolver.java ##
+
+Class: com.ncr.test.pyramid.solver.impl.NaivePyramidSolver
+
+Original issues:
+- If we’ve reached the top row of the pyramid (i.e. row == 0), then just return 0.
+- Only considered column 0 as the starting point, which missed valid paths.
+- Used incorrect bounds for recursive calls, sometimes causing ArrayIndexOutOfBoundsException.
+- Incorrectly assumed number of elements in a row based on row index, not actual array size.
+
+Fixes made:
+- To compute the path sum, we need to return the value at that top position instead.
+- Now starts from all columns in the bottom row and finds the maximum result among them.
+- Bounds checking now uses actual row lengths via 'pyramid.getData()[row].length'.
+- Recursive logic is corrected to safely explore left and right upward paths.
+
+This now correctly computes the maximum path sum from bottom to top for all test cases.
+
+-----------------------------
+## TASK 3: YourSolver.java ##
+
+Class: com.ncr.test.pyramid.solver.impl.YourSolver
+
+Approach used:
+- Implemented a bottom-to-top dynamic programming (DP) algorithm.
+- Cloned the pyramid data into a long[][] DP array.
+- For each element from bottom to top, updated both possible parents in the row above.
+- Returned the maximum value from the topmost row.
+
+
+This solution passed all provided and custom test cases.
+
+
+
+
